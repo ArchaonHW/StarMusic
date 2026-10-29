@@ -70,4 +70,23 @@ describe('NewsDetail loading', () => {
     expect(api.article).not.toHaveBeenCalled();
     expect(fixture.nativeElement.textContent).toContain('無法載入這則新聞');
   });
+
+  it('shows the cover, video and bottom poster with the article background', () => {
+    const { fixture, requests } = setup();
+    fixture.componentRef.setInput('id', '15');
+    fixture.detectChanges();
+    requests[0].next({ ...article(15),
+      content: '節目回顧\nhttps://youtu.be/F8X3zv0d6ns?si=test',
+      imageUrls: ['/media/hehua-1020701.jpg', '/media/star-guest-program-poster.jpg'],
+      backgroundImageUrl: '/media/hehua-1020701.jpg'
+    });
+    fixture.detectChanges();
+    const element: HTMLElement = fixture.nativeElement;
+    expect(element.querySelector('.photo-background')).not.toBeNull();
+    const media = element.querySelectorAll('article img, article iframe');
+    expect(media.length).toBe(3);
+    expect(media[0].getAttribute('src')).toBe('/media/hehua-1020701.jpg');
+    expect(media[1].getAttribute('src')).toBe('https://www.youtube.com/embed/F8X3zv0d6ns');
+    expect(media[2].getAttribute('src')).toBe('/media/star-guest-program-poster.jpg');
+  });
 });

@@ -7,6 +7,7 @@ import { ApiService } from '../../core/api.service';
 import { AuthService } from '../../core/auth.service';
 import { Video, VideoComment } from '../../models';
 import { environment } from '../../../environments/environment';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-watch',
@@ -30,9 +31,13 @@ export class Watch {
   protected readonly comments = signal<VideoComment[]>([]);
   protected commentBody = '';
   protected readonly commentMsg = signal('');
+  private requests = new Subscription();
 
   constructor() {
-    effect(() => {
+    effect((onCleanup) => {
+      this.requests = new Subscription();
+      const requests = this.requests;
+      onCleanup(() => requests.unsubscribe());
       const id = Number(this.id());
       this.video.set(null);
       this.related.set([]);
@@ -40,35 +45,41 @@ export class Watch {
       this.favorited.set(false);
       this.comments.set([]);
       this.commentMsg.set('');
-      this.api.video(id).subscribe({
+      this.commentBody = '';
+      if (!Number.isSafeInteger(id) || id <= 0) {
+        this.notFound.set(true);
+        return;
+      }
+      requests.add(this.api.video(id).subscribe({
         next: (v) => {
           this.video.set(v);
           this.loadRelated(v);
           this.loadInteractions(v.id);
         },
         error: () => this.notFound.set(true)
-      });
+      }));
     });
   }
 
   private loadRelated(v: Video): void {
-    this.api.videos(v.category).subscribe((list) =>
-      this.related.set(list.filter((x) => x.id !== v.id).slice(0, 6))
-    );
+    this.requests.add(this.api.videos(v.category).subscribe({
+      next: (list) => this.related.set(list.filter((x) => x.id !== v.id).slice(0, 6)),
+      error: () => this.related.set([])
+    }));
   }
 
   private loadInteractions(videoId: number): void {
     if (this.staticMode) return;
-    this.api.comments(videoId).subscribe({
+    this.requests.add(this.api.comments(videoId).subscribe({
       next: (c) => this.comments.set(c),
       error: () => this.comments.set([])
-    });
+    }));
     if (this.auth.member()) {
-      this.api.favorited(videoId).subscribe({
+      this.requests.add(this.api.favorited(videoId).subscribe({
         next: (r) => this.favorited.set(r.favorited),
         error: () => {}
-      });
-      this.api.recordHistory(videoId).subscribe({ error: () => {} });
+      }));
+      this.requests.add(this.api.recordHistory(videoId).subscribe({ error: () => {} }));
     }
   }
 
@@ -77,9 +88,10 @@ export class Watch {
     if (this.staticMode || !v || !this.auth.member()) {
       return;
     }
-    this.api.toggleFavorite(v.id).subscribe({
-      next: (r) => this.favorited.set(r.favorited)
-    });
+    this.requests.add(this.api.toggleFavorite(v.id).subscribe({
+      next: (r) => this.favorited.set(r.favorited),
+      error: () => this.commentMsg.set('收藏失敗，請稍後再試')
+    }));
   }
 
   submitComment(): void {
@@ -88,22 +100,22 @@ export class Watch {
     if (this.staticMode || !v || !body || !this.auth.member()) {
       return;
     }
-    this.api.addComment(v.id, body).subscribe({
+    this.requests.add(this.api.addComment(v.id, body).subscribe({
       next: (c) => {
         this.comments.update((list) => [c, ...list]);
         this.commentBody = '';
         this.commentMsg.set('');
       },
       error: (e) => this.commentMsg.set(e.error?.message ?? '留言失敗，請稍後再試')
-    });
+    }));
   }
 
   removeComment(id: number): void {
     if (this.staticMode) return;
-    this.api.deleteComment(id).subscribe({
+    this.requests.add(this.api.deleteComment(id).subscribe({
       next: () => this.comments.update((list) => list.filter((c) => c.id !== id)),
       error: () => this.commentMsg.set('刪除失敗')
-    });
+    }));
   }
 
   canDelete(c: VideoComment): boolean {

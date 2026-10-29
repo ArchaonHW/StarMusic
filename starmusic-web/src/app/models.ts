@@ -64,6 +64,7 @@ export interface Article {
   author: string;
   imageUrl: string;
   imageUrls: string[];
+  backgroundImageUrl?: string;
   publishedAt: string;
   breaking: boolean;
 }

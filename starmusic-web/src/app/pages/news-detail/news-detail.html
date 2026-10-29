@@ -1,6 +1,7 @@
 <div class="container page">
   @if (article(); as a) {
-    <article class="article">
+    <article class="article" [class.photo-background]="a.backgroundImageUrl"
+             [style.--article-background]="a.backgroundImageUrl ? 'url(' + a.backgroundImageUrl + ')' : null">
       <div class="article-head">
         <span class="cat">{{ a.category }}</span>
         @if (a.breaking) {

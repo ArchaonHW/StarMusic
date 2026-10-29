@@ -4,6 +4,25 @@
   padding-bottom: 40px;
 }
 
+.photo-background {
+  position: relative;
+  isolation: isolate;
+  padding: 20px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: var(--article-background);
+    background-size: cover;
+    background-position: center top;
+    opacity: 0.08;
+    border-radius: var(--radius);
+    pointer-events: none;
+  }
+}
+
 .article-head {
   display: flex;
   gap: 10px;
