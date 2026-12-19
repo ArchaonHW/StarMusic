@@ -234,6 +234,22 @@
   }
 }
 
+.featured-youtube {
+  padding: 24px 0;
+  background: var(--bg-soft);
+  border-bottom: 1px solid #2b2652;
+
+  .featured-youtube-player {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 12px;
+    background: #000;
+    margin-bottom: 16px;
+  }
+}
+
 .ticker {
   background: var(--bg-soft);
   border-bottom: 1px solid #2b2652;
