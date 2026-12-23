@@ -1,8 +1,10 @@
-import { Component, inject, OnDestroy, OnInit, AfterViewInit, signal, ViewChild, ElementRef } from '@angular/core';
+import { Component, inject, OnDestroy, OnInit, AfterViewInit, signal, ViewChild, ElementRef, DestroyRef } from '@angular/core';
 import { DatePipe, NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { ApiService } from '../../core/api.service';
 import { Article, Banner, Channel, Magazine, Product, Video } from '../../models';
+import { FeaturedVideos } from './featured-videos';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 interface TvNewsStation {
   id: string;
@@ -14,12 +16,13 @@ interface TvNewsStation {
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, DatePipe, NgTemplateOutlet],
+  imports: [RouterLink, DatePipe, NgTemplateOutlet, FeaturedVideos],
   templateUrl: './home.html',
   styleUrl: './home.scss'
 })
 export class Home implements OnInit, AfterViewInit, OnDestroy {
   private readonly api = inject(ApiService);
+  private readonly destroyRef = inject(DestroyRef);
 
   @ViewChild('promoVideo') promoVideo!: ElementRef<HTMLVideoElement>;
 
@@ -66,24 +69,25 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
   ];
 
   ngOnInit(): void {
-    this.api.breakingNews().subscribe((a) => this.breaking.set(a));
-    this.api.banners().subscribe((b) => {
+    this.api.breakingNews().pipe(takeUntilDestroyed(this.destroyRef)).subscribe((a) => this.breaking.set(a));
+    this.api.banners().pipe(takeUntilDestroyed(this.destroyRef)).subscribe((b) => {
       this.banners.set(b);
       this.bannerIndex.set(0); // 確保從第一個開始
-      if (b.length > 0) {
+      clearInterval(this.bannerTimer);
+      if (b.length > 1) {
         this.bannerTimer = setInterval(
           () => this.bannerIndex.update((i) => (i + 1) % b.length),
           5000
         );
       }
     });
-    this.api.videoHome().subscribe((h) => {
+    this.api.videoHome().pipe(takeUntilDestroyed(this.destroyRef)).subscribe((h) => {
       this.hotVideos.set(h.ranking.slice(0, 8));
     });
-    this.api.channels().subscribe((c) => this.channels.set(c.slice(0, 8)));
-    this.api.latestMagazines().subscribe((m) => this.latestMagazines.set(m.slice(0, 6)));
-    this.api.news().subscribe((n) => this.latestNews.set(n.slice(0, 6)));
-    this.api.products().subscribe((p) => this.products.set(p.slice(0, 8)));
+    this.api.channels().pipe(takeUntilDestroyed(this.destroyRef)).subscribe((c) => this.channels.set(c.slice(0, 8)));
+    this.api.latestMagazines().pipe(takeUntilDestroyed(this.destroyRef)).subscribe((m) => this.latestMagazines.set(m.slice(0, 6)));
+    this.api.news().pipe(takeUntilDestroyed(this.destroyRef)).subscribe((n) => this.latestNews.set(n.slice(0, 6)));
+    this.api.products().pipe(takeUntilDestroyed(this.destroyRef)).subscribe((p) => this.products.set(p.slice(0, 8)));
   }
 
   ngAfterViewInit(): void {

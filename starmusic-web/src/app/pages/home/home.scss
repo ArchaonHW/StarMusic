@@ -18,12 +18,14 @@
     width: 100%;
     height: 100%;
     opacity: 0;
+    pointer-events: none;
     transition: opacity 0.5s ease-in-out;
     display: block;
     text-decoration: none;
 
     &.active {
       opacity: 1;
+      pointer-events: auto;
     }
 
     img {
@@ -231,26 +233,6 @@
     max-width: 1200px;
     border-radius: 12px;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
-  }
-}
-
-.featured-youtube {
-  padding: 24px 0;
-  background: var(--bg-soft);
-  border-bottom: 1px solid #2b2652;
-
-  .featured-youtube-link {
-    margin-bottom: 24px;
-  }
-
-  .featured-youtube-player {
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    border: 0;
-    border-radius: 12px;
-    background: #000;
-    margin-bottom: 16px;
   }
 }
 
