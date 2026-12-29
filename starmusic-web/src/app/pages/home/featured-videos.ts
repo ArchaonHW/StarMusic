@@ -29,18 +29,23 @@ import { DomSanitizer } from '@angular/platform-browser';
     <section class="featured-youtube" aria-labelledby="guest-show-title">
       <div class="container">
         <h2 id="guest-show-title" class="section-title">明星來作客</h2>
+        @for (guestShow of guestShows; track guestShow.id) {
+        <article>
+        <h3>{{ guestShow.title }}</h3>
         @if (activeId() === guestShow.id) {
-          <iframe [src]="guestShow.embedUrl" title="明星來作客節目影片"
+          <iframe [src]="guestShow.embedUrl" [title]="guestShow.title"
             allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share"
             referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         } @else {
-          <button type="button" class="preview" (click)="activeId.set(guestShow.id)" aria-label="播放明星來作客節目影片">
+          <button type="button" class="preview" (click)="activeId.set(guestShow.id)" [attr.aria-label]="'播放 ' + guestShow.title">
             <img [src]="guestShow.thumbnail" alt="" loading="lazy" width="480" height="360" />
             <span class="play" aria-hidden="true">▶</span>
             <span class="caption">播放明星來作客</span>
           </button>
         }
         <a class="btn ghost" [href]="guestShow.watchUrl" target="_blank" rel="noopener">在 YouTube 觀看</a>
+        </article>
+        }
       </div>
     </section>
   `,
@@ -62,12 +67,15 @@ import { DomSanitizer } from '@angular/platform-browser';
 export class FeaturedVideos {
   private readonly sanitizer = inject(DomSanitizer);
   protected readonly activeId = signal<string | null>(null);
-  protected readonly guestShow = {
-    id: 'AmIRw_PoPEo',
-    thumbnail: 'https://i.ytimg.com/vi/AmIRw_PoPEo/hqdefault.jpg',
-    watchUrl: 'https://www.youtube.com/watch?v=AmIRw_PoPEo',
-    embedUrl: this.sanitizer.bypassSecurityTrustResourceUrl('https://www.youtube.com/embed/AmIRw_PoPEo?autoplay=1')
-  };
+  protected readonly guestShows = [
+    { id: 'hvJGzjXU4D0', title: '台灣有愛系列｜明星來作客 EP9 海軍之星 楊志源' },
+    { id: 'AmIRw_PoPEo', title: '明星來作客' }
+  ].map(show => ({
+    ...show,
+    thumbnail: `https://i.ytimg.com/vi/${show.id}/hqdefault.jpg`,
+    watchUrl: `https://www.youtube.com/watch?v=${show.id}`,
+    embedUrl: this.sanitizer.bypassSecurityTrustResourceUrl(`https://www.youtube.com/embed/${show.id}?autoplay=1`)
+  }));
   protected readonly videos = ['HdKAgzTSZFw', 'N3jRp3DEy5o', '4gGxACLoAmw', '78IXAfu2gRI'].map(id => ({
     id,
     thumbnail: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
