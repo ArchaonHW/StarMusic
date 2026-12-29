@@ -43,6 +43,11 @@ public class VideoController {
             "活動", "音樂", "藝文", "公益", "新聞", "會員上傳");
 
     private static final List<Video> VIDEOS = List.of(
+            new Video(24, "林子宸《哈尼》HD 官方正式版 MV", "音樂",
+                    "https://i.ytimg.com/vi/1u73lF-82ik/hqdefault.jpg",
+                    "林子宸演唱台語歌曲《哈尼》官方正式版音樂影片。", "", 0,
+                    List.of("林子宸", "MV", "台語"), false,
+                    "https://www.youtube.com/embed/1u73lF-82ik", false, true, null),
             new Video(23, "林俊傑 JJ Lin《江南 River South》（王者榮耀特別版）", "音樂",
                     "https://i.ytimg.com/vi/Ho1BoeodqL0/hqdefault.jpg",
                     "林俊傑《江南》王者榮耀特別版官方音樂影片。", "", 0,
