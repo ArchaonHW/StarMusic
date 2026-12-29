@@ -26,6 +26,23 @@ import { DomSanitizer } from '@angular/platform-browser';
         }
       </div>
     </section>
+    <section class="featured-youtube" aria-labelledby="guest-show-title">
+      <div class="container">
+        <h2 id="guest-show-title" class="section-title">明星來作客</h2>
+        @if (activeId() === guestShow.id) {
+          <iframe [src]="guestShow.embedUrl" title="明星來作客節目影片"
+            allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        } @else {
+          <button type="button" class="preview" (click)="activeId.set(guestShow.id)" aria-label="播放明星來作客節目影片">
+            <img [src]="guestShow.thumbnail" alt="" loading="lazy" width="480" height="360" />
+            <span class="play" aria-hidden="true">▶</span>
+            <span class="caption">播放明星來作客</span>
+          </button>
+        }
+        <a class="btn ghost" [href]="guestShow.watchUrl" target="_blank" rel="noopener">在 YouTube 觀看</a>
+      </div>
+    </section>
   `,
   styles: `
     :host { display: block; }
@@ -45,6 +62,12 @@ import { DomSanitizer } from '@angular/platform-browser';
 export class FeaturedVideos {
   private readonly sanitizer = inject(DomSanitizer);
   protected readonly activeId = signal<string | null>(null);
+  protected readonly guestShow = {
+    id: 'AmIRw_PoPEo',
+    thumbnail: 'https://i.ytimg.com/vi/AmIRw_PoPEo/hqdefault.jpg',
+    watchUrl: 'https://www.youtube.com/watch?v=AmIRw_PoPEo',
+    embedUrl: this.sanitizer.bypassSecurityTrustResourceUrl('https://www.youtube.com/embed/AmIRw_PoPEo?autoplay=1')
+  };
   protected readonly videos = ['HdKAgzTSZFw', 'N3jRp3DEy5o', '4gGxACLoAmw', '78IXAfu2gRI'].map(id => ({
     id,
     thumbnail: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
