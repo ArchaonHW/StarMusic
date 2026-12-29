@@ -43,6 +43,11 @@ public class VideoController {
             "活動", "音樂", "藝文", "公益", "新聞", "會員上傳");
 
     private static final List<Video> VIDEOS = List.of(
+            new Video(23, "林俊傑 JJ Lin《江南 River South》（王者榮耀特別版）", "音樂",
+                    "https://i.ytimg.com/vi/Ho1BoeodqL0/hqdefault.jpg",
+                    "林俊傑《江南》王者榮耀特別版官方音樂影片。", "", 0,
+                    List.of("林俊傑", "MV", "音樂"), false,
+                    "https://www.youtube.com/embed/Ho1BoeodqL0", false, true, null),
             new Video(1, "「愛民之歌」", "音樂",
                     "https://i.ytimg.com/vi/tpotOgKlH-s/hqdefault.jpg",
                     "星光流行音樂網原創歌曲「愛民之歌」MV。", "04:09", 63,
