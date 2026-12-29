@@ -1,36 +1,51 @@
+<a class="skip-link" href="#main-content">跳至主要內容</a>
+
 <header class="site-header">
   <div class="container header-inner">
-    <a class="logo" routerLink="/">
+    <a class="logo" routerLink="/" aria-label="星光全球娛樂台首頁">
       <span class="star">★</span> 星光全球娛樂台
       <small>Star Music Global</small>
     </a>
-    <nav class="main-nav">
-      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">首頁</a>
-      <a routerLink="/videos" routerLinkActive="active">影視</a>
-      <a routerLink="/radio" routerLinkActive="active">電台</a>
-      <a routerLink="/news" routerLinkActive="active">新聞</a>
-      <a routerLink="/magazines" routerLinkActive="active">雜誌</a>
-      <a routerLink="/shop" routerLinkActive="active">購物</a>
+    <nav class="main-nav" aria-label="主要導覽">
+      <a routerLink="/" routerLinkActive="active" ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: true }">首頁</a>
+      <a routerLink="/videos" routerLinkActive="active" ariaCurrentWhenActive="page">影視</a>
+      <a routerLink="/radio" routerLinkActive="active" ariaCurrentWhenActive="page">電台</a>
+      <a routerLink="/news" routerLinkActive="active" ariaCurrentWhenActive="page">新聞</a>
+      <a routerLink="/magazines" routerLinkActive="active" ariaCurrentWhenActive="page">雜誌</a>
+      <a routerLink="/shop" routerLinkActive="active" ariaCurrentWhenActive="page">購物</a>
+      <a routerLink="/posts" routerLinkActive="active" ariaCurrentWhenActive="page">投稿</a>
       @if (auth.member()?.role === 'ADMIN') {
-        <a routerLink="/admin" routerLinkActive="active">後台</a>
+        <a routerLink="/admin" routerLinkActive="active" ariaCurrentWhenActive="page">後台</a>
       }
+    </nav>
+    <nav class="header-actions" aria-label="帳戶與工具">
+      <a class="header-action" routerLink="/search" routerLinkActive="active" ariaCurrentWhenActive="page" aria-label="搜尋網站">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3" /><path d="m15.5 15.5 4.2 4.2" /></svg><span>搜尋</span>
+      </a>
+      <a class="header-action" routerLink="/cart" routerLinkActive="active" ariaCurrentWhenActive="page">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 1.9-1.4L21 8H6" /><circle cx="9.5" cy="19" r="1.2" /><circle cx="17.5" cy="19" r="1.2" /></svg><span>購物車</span>
+      </a>
+      <a class="header-action account-action" routerLink="/member" routerLinkActive="active" ariaCurrentWhenActive="page">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5" /><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0" /></svg><span>{{ auth.member() ? '會員中心' : '登入 / 註冊' }}</span>
+      </a>
     </nav>
   </div>
 </header>
 
-<main>
+<main id="main-content" tabindex="-1">
   <router-outlet />
 </main>
 
 <footer class="site-footer">
   <div class="container">
-    <img class="footer-logo" src="/media/star-logo.jpg" alt="星光流行音樂網 Star Music Radio" />
+    <img class="footer-logo" src="/media/star-logo.jpg" alt="星光流行音樂網 Star Music Radio" loading="lazy" />
     <p>★ 星光全球娛樂台 Star Music Global Entertainment</p>
     <p class="dim">影視 · 電台 · 新聞 · 電子雜誌 · 購物 — 網站雛形 Demo</p>
     <p class="visitor-counter">
       <img
         src="https://hits.sh/9678no6i.vhw13.pumo.com.tw.svg?label=%E7%B8%BD%E8%A7%80%E7%9C%8B%E6%95%B8&color=e83e8c&labelColor=1a1440&style=flat-square&extraCount=13600313"
         alt="總觀看數"
+        loading="lazy"
       />
     </p>
   </div>

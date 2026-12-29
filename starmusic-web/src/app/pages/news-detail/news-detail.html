@@ -34,7 +34,7 @@
       @if (a.imageUrls.length > 1) {
         <div class="gallery">
           @for (img of a.imageUrls.slice(1); track img) {
-            <img [src]="img" [alt]="a.title" />
+            <img [src]="img" [alt]="a.title" loading="lazy" />
           }
         </div>
       }

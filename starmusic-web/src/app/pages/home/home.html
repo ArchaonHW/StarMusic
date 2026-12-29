@@ -3,7 +3,7 @@
     <div class="banner-container">
       @for (banner of banners(); track banner.id; let i = $index) {
         <ng-template #slide>
-          <img [src]="banner.imageUrl" [alt]="banner.title">
+          <img [src]="banner.imageUrl" [alt]="banner.title" [attr.loading]="bannerIndex() === i ? 'eager' : 'lazy'">
           <div class="banner-content">
             <h3>{{ banner.title }}</h3>
             @if (banner.description) {
@@ -36,7 +36,7 @@
       <p class="eyebrow">STAR MUSIC GLOBAL</p>
       <h1>星光全球娛樂台</h1>
       <p class="slogan">影視 · 電台 · 新聞 · 雜誌 · 購物，一站擁有全球娛樂</p>
-      <img class="hero-banner" src="/media/hero-banner.jpg" alt="全球e世代廣播 星光流行音樂網" />
+      <img class="hero-banner" src="/media/hero-banner.jpg" alt="全球e世代廣播 星光流行音樂網" fetchpriority="high" />
       <div class="hero-actions">
         <a class="btn" routerLink="/videos">立即收看</a>
         <a class="btn ghost" href="https://twlovepeople.com/廣播" target="_blank" rel="noopener">收聽直播</a>
@@ -48,13 +48,10 @@
 <section class="promo-video">
   <div class="container">
     <video
-      #promoVideo
-      autoplay
-      muted
-      loop
       playsinline
       controls
-      preload="auto"
+      preload="none"
+      poster="/media/hero-banner.jpg"
       src="/media/starmusic.mp4"
       class="promo-video-player">
       您的瀏覽器不支援影片播放。
@@ -130,7 +127,7 @@
       @for (a of latestNews(); track a.id) {
         <a class="card" [routerLink]="['/news', a.id]">
           <div class="thumb">
-            @if (a.imageUrl || a.imageUrls?.[0]; as img) {
+            @if (a.imageUrl || a.imageUrls[0]; as img) {
               <img class="thumb-img" [src]="img" [alt]="a.title" loading="lazy" />
             } @else {
               {{ a.category }}

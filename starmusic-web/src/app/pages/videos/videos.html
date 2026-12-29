@@ -82,7 +82,7 @@
           <a class="hero-slide" [class.on]="heroIdx() === i" [routerLink]="['/videos', v.id]">
             <div class="hero-thumb">
               @if (v.cover) {
-                <img class="cover-img" [src]="v.cover" [alt]="v.title" />
+                <img class="cover-img" [src]="v.cover" [alt]="v.title" fetchpriority="high" />
               } @else {
                 <span>{{ v.category }}</span>
               }
